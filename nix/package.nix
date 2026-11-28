@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage {
 
   meta = with lib; {
     description = "Customisable, minimalist screen locker for Wayland";
-    homepage = "https://github.com/OldUser101/nlock";
+    homepage = "https://git.ngill.net/nlock.git";
     license = licenses.gpl3Plus;
     platforms = platforms.linux;
     mainProgram = "nlock";
