@@ -10,7 +10,7 @@ rec {
   default = nlock;
 
   nlock = final: prev: {
-    nlock = prev.callPackage ./default.nix {
+    nlock = prev.callPackage ./package.nix {
       inherit version shortRev;
     };
   };

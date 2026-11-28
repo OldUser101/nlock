@@ -67,6 +67,8 @@
               pam
               pango
               pkg-config
+
+              scdoc
             ];
 
             RUST_SRC_PATH = rustPlatform.rustLibSrc;

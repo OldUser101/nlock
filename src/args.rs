@@ -86,7 +86,7 @@ pub struct NLockArgs {
     /// Sets the relative border radius of the input box
     #[arg(long)]
     pub input_radius: Option<f64>,
-    /// Sets tne border width of the input box
+    /// Sets the border width of the input box
     #[arg(long)]
     pub input_border: Option<f64>,
     /// Input box visibility

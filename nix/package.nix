@@ -9,6 +9,7 @@
   pam,
   pango,
   pkg-config,
+  scdoc,
   version ? "git",
   shortRev ? "unknown",
   gdkPixbufSupport ? true,
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage {
   nativeBuildInputs = [
     installShellFiles
     pkg-config
+    scdoc
   ];
 
   buildInputs = [
@@ -43,7 +45,16 @@ rustPlatform.buildRustPackage {
   ++ (lib.optional gdkPixbufSupport gdk-pixbuf)
   ++ (lib.optional pangoSupport pango);
 
+  postBuild = ''
+    sh build-doc.sh
+  '';
+
   postInstall = ''
+    mkdir -p $out/share/man/man1
+    mkdir -p $out/share/man/man5
+    install -Dm644 man/nlock.1 $out/share/man/man1/nlock.1
+    install -Dm644 man/nlock.5 $out/share/man/man5/nlock.5
+
     installShellCompletion --cmd nlock \
       --bash <($out/bin/nlock completions bash) \
       --zsh <($out/bin/nlock completions zsh) \
