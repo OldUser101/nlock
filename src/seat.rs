@@ -122,8 +122,12 @@ impl NLockState {
         let keysym = xkb_state.key_get_one_sym(keycode);
         let codepoint = xkb_state.key_get_utf32(keycode);
 
-        if let WEnum::Value(wl_keyboard::KeyState::Pressed) = key_state {
-            self.process_key(keysym, codepoint);
+        match key_state {
+            WEnum::Value(wl_keyboard::KeyState::Pressed)
+            | WEnum::Value(wl_keyboard::KeyState::Repeated) => {
+                self.process_key(keysym, codepoint);
+            }
+            _ => {}
         }
 
         if self.seat.repeat_timer_set {
