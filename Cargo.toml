@@ -1,6 +1,6 @@
 [package]
 name = "nlock"
-version = "1.0.1-pre"
+version = "1.0.1"
 edition = "2024"
 
 [dependencies]
